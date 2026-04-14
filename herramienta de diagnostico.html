@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Analizador de Retórica de Posguerra</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background: #2c3e50; color: white; padding: 20px; }
+        .app-container { max-width: 900px; margin: auto; background: #ecf0f1; color: #333; padding: 20px; border-radius: 10px; }
+        .upload-section { border: 2px dashed #7f8c8d; padding: 20px; text-align: center; margin-bottom: 20px; background: white; }
+        .preview-img { max-width: 300px; display: none; margin: 10px auto; border: 5px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .selector-mecanismos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .mecanismo-btn { background: #34495e; color: white; padding: 10px; border: none; cursor: pointer; border-radius: 5px; }
+        .mecanismo-btn:hover { background: #e67e22; }
+        #informe { background: white; padding: 20px; border-radius: 5px; display: none; border-left: 5px solid #e67e22; }
+        h2 { color: #e67e22; border-bottom: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>🔍 Escáner de Persuasión Histórica</h1>
+    
+    <div class="upload-section">
+        <p>1. Carga el cartel de posguerra aquí:</p>
+        <input type="file" id="fileInput" accept="image/*" onchange="previewImage(event)">
+        <br>
+        <img id="preview" class="preview-img">
+    </div>
+
+    <div id="paso2" style="display:none">
+        <p>2. Selecciona qué elementos visuales observas en el cartel:</p>
+        <div class="selector-mecanismos">
+            <button class="mecanismo-btn" onclick="analizar('gregarismo')">Muchos rostros/masas uniformes</button>
+            <button class="mecanismo-btn" onclick="analizar('reciprocidad')">Promesa de ayuda o "deber"</button>
+            <button class="mecanismo-btn" onclick="analizar('disonancia')">Contradicción (Hambre vs Gloria)</button>
+            <button class="mecanismo-btn" onclick="analizar('cantidad')">Cifras, votos o "Toda España"</button>
+        </div>
+    </div>
+
+    <div id="informe">
+        <h2>Resultado del Diagnóstico</h2>
+        <div id="resultadoContenido"></div>
+    </div>
+</div>
+
+<script>
+    const baseDatos = {
+        gregarismo: {
+            titulo: "GREGARISMO (Mentalidad de Colmena)",
+            historia: "En la posguerra, el régimen anulaba al individuo mostrando masas idénticas. El cartel dice: 'Si no eres como ellos, estás solo'.",
+            actualidad: "Hoy se ve en los 'Challenges' de redes sociales. La presión por el 'Like' es el nuevo uniforme social.",
+            psico: "Utiliza el miedo a la exclusión social (mecanismo evolutivo de supervivencia)."
+        },
+        reciprocidad: {
+            titulo: "RECIPROCIDAD (Deuda de Gratitud)",
+            historia: "Carteles de Auxilio Social. 'Si el Estado te da pan, tú le das tu voluntad'. Se genera una obligación psicológica de devolver el favor.",
+            actualidad: "Es el 'Inbound Marketing'. Te dan una app o contenido gratis para que sientas la obligación ética de comprar la suscripción.",
+            psico: "Sesgo de compromiso: nos cuesta mucho recibir algo sin querer devolver el favor."
+        },
+        disonancia: {
+            titulo: "DISONANCIA COGNITIVA (Justificación del Sacrificio)",
+            historia: "Presentaba la pobreza extrema como 'sacrificio patriótico'. Obliga al cerebro a aceptar la miseria como algo noble para evitar el dolor mental de la realidad.",
+            actualidad: "Publicidad de multinacionales que explotan pero se presentan como 'verdes' o 'humanitarias'. Tú compras para sentirte 'bueno'.",
+            psico: "Reducción de tensión interna ajustando tus creencias a la realidad que te imponen."
+        },
+        cantidad: {
+            titulo: "ARGUMENTO DE CANTIDAD (Validación Social)",
+            historia: "Carteles de referéndums con el 99% de participación. 'Si todos dicen SÍ, tú no puedes decir NO'.",
+            actualidad: "Los contadores de 'Trending Topic' o 'Millones de reproducciones'. Asumimos que si es viral, es verdad o es bueno.",
+            psico: "Heurístico de prueba social: si mucha gente lo hace, debe ser el camino correcto."
+        }
+    };
+
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const output = document.getElementById('preview');
+            output.src = reader.result;
+            output.style.display = 'block';
+            document.getElementById('paso2').style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function analizar(tipo) {
+        const data = baseDatos[tipo];
+        const res = document.getElementById('resultadoContenido');
+        document.getElementById('informe').style.display = 'block';
+        
+        res.innerHTML = `
+            <h3>${data.titulo}</h3>
+            <p><strong>En el cartel de posguerra:</strong> ${data.historia}</p>
+            <p><strong>En la comunicación actual:</strong> ${data.actualidad}</p>
+            <p style="color:#7f8c8d; font-style:italic">Mecanismo psicológico: ${data.psico}</p>
+        `;
+        
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>
